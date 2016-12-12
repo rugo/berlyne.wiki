@@ -1,5 +1,3 @@
-# Creating Problems
-
 Creating problems is easy.
 
 If you don't know what a Berlyne problem is, check out the [[terminology|Terminology]] page.
