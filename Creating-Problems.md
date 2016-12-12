@@ -41,7 +41,7 @@ For a full example, see [[example problem|Example Problem]].
 During installation these values are used to initialize database objects and the problem instance, the **config.json** file itself will never be modified by berlyne.
 
 ### Placeholders
-The description (see [config.json](#config.json), desc) can and should use placeholders.
+The description (see [config.json](#configjson), desc) can and should use placeholders.
 
 Placeholders are variables that are replaced by the system when a task description is viewed in a [[course|Courses]].
 Placeholders are written in braces, a example usage could look like this:
@@ -77,7 +77,7 @@ For a setup example, see [[example problem|Example Problem]].
 ## task.zip
 This zip file contains all files needed for the guest system and the files that should be served as download.
 
-The values of the **downloads** parameter in the [config.json](#config.json) file are relative paths inside the **task.zip** file.
+The values of the **downloads** parameter in the [config.json](#configjson) file are relative paths inside the **task.zip** file.
 
 The **task.zip** file can contain a folder named **dl_only** which will **not** be synced to the guest system, all remaining files will be available in the guest system under the path **/opt** with [permissions](http://www.grymoire.com/Unix/Permissions.html#toc-uh-2) 775 for directories and 664 for files.
 
