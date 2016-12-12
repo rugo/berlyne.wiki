@@ -33,7 +33,7 @@ These are the supported configuration parameters:
 * **tags[Array]** - Contains Strings that are used as tags (e.g. reversing, web, or SQLi), these are used for finding tasks
 * **downloads[Object]** - These are key value pairs that represent the name (key) and relative path (value) in the extracted **task.zip** problem folder.
 * **name[String]** - Name of the problem, this is shown in the UI
-* **desc[String]** - Description of the task, placeholders and HTML can be used here (see [placeholders](#Placeholders))
+* **desc[String]** - Description of the task, placeholders and HTML can be used here (see [placeholders](#placeholders))
 * **flag[String]** - The flag that needs to get captured to receive points. This parameter should **only** be used in case the problem's service can't read the flag from _/opt/flag.txt_ (see [[example problem|Example Problem]]).
 
 For a full example, see [[example problem|Example Problem]].
