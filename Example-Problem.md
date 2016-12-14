@@ -99,6 +99,8 @@ The **port** field is an array of **port bindings**. The **guest** key is the TC
 
 The **downloads** field is an object. The key (source) is transferred into a placeholder for the download link to the file (relative path) given in the key (index.php).
 
+The **flag** field is **not** used, which means that Berlyne will automatically create a flag and place it in **/opt/flag.txt**. This should always be preferred. The **flag** field is only for special tasks that can't read the flag from the filesystem.
+
 # Setup
 
 The last file needed for our problem, is the setup or "**provisioning**" file.
