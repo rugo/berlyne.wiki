@@ -22,7 +22,7 @@ during the installation process of the problem.
 
 These are the supported configuration parameters:
 
-* **points[Integer]** - The default points of the task, see URL_POINTS
+* **points[Integer]** - The default points of the task, should be >= 1 and <=500, see [points](#points)
 * **ports[Array]** - Contains port Objects with the keys: 
     * **host[Integer]**, the tcp port used on the host system. If 0, a unused port will be used. **This should always be 0**
     * **guest[Integer]**, the tcp port used in the guest OS
@@ -63,6 +63,30 @@ The currently available placeholders are:
 * **DL_[NAME]** - this will be replaced by the download URL for a file specified in the downloads object of the config.json.
 
 For a example usage, see [[example problem|Example Problem]].
+
+### Points
+The points assigned to a problem are a suggestion to the teacher, they will be taken as the default value, but can be overwritten in a course.
+
+The points should be chosen following this scheme:
+
+* **50** - Solvable without prior knowledge
+* **100** - No big knowledge about the field is needed
+* **200** - Solvable without much knowledge in the field but requires a very steep learning curve
+* **300** - Solvable only with solid background knowledge in the field
+* **400** - Solvable only with expert knowledge in the required field
+* **500** - Only solvable with expert knowledge in multiple fields of IT sec
+
+A problems "point" attribute is just a small int, so everything your DBMS supports can be chosen, 
+no checks (<= 500 etc.) are performed.
+
+To make the above list more comprehensible, here are some examples:
+
+* **50** - A JavaScript password can be viewed in the source code of a website
+* **100** - A PHP script that has a SQL injection vulnerability
+* **200** - A program that encrypts secrets with RSA using a fixed and small exponent
+* **300** - Reversing a stripped, obfuscated binary, to extract a weak algorithm
+* **400** - Get a key using an invalid curve attack on a TLS-ECDH service
+* **500** - Restore a program from a memory dump, exploit it on a server using a ROP chain
 
 ## setup
 
