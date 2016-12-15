@@ -2,6 +2,8 @@ In this tutorial, a Berlyne problem will be created.
 
 If you don't know what a Berlyne problem is, please refer to the [[Creating problems|Creating Problems]] page.
 
+The full example problem can be found [here](https://github.com/rugo/tuttask).
+
 # The service
 
 Our example service will consist of one website, written in PHP, that has a remote file inclusion vulnerability.
