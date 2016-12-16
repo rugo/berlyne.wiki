@@ -28,4 +28,4 @@ A short explanation of how a [problem](#problem) was solved.
 A person, registered to the platform, participating in a [course](#course).
 
 ## Teacher
-A person with special rights, that created a [course](#course) and can view the [course](#course) [write up](write-up)s.
+A person with special rights, that created **or modified** a [course](#course) and can view the [course](#course) [write up](write-up)s.
