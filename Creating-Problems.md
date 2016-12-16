@@ -11,7 +11,7 @@ A package consists of these three files:
 
 * **config.json** - the configuration parameters
 * **setup** - the provisioning script
-* **task.zip** - the problem's content
+* **task.zip** or **content** directory - the problem's content
 
 
 in a folder. The folder's name is the **problem's unique slug**.
@@ -96,7 +96,7 @@ This script should set up users, install programs, set permissions and install/s
 
 For a setup example, see [[example problem|Example Web Problem]].
 
-## task.zip
+## task.zip / content directory
 This zip file contains all files needed for the guest system and the files that should be served as download.
 
 The values of the **downloads** parameter in the [config.json](#configjson) file are relative paths inside the **task.zip** file.
