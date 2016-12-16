@@ -75,6 +75,7 @@ we now save the xinetd service in the content directory as well.
 # in the content dir snake/content
 # create sub dir
 mkdir xinetd
+cd xinetd
 echo "service snake
 {
     type         = UNLISTED
@@ -118,7 +119,7 @@ The configuration for our task is stored as snake/config.json, is written in JSO
  "desc": "Website",
  "host": 0}],
  "points": 350,
- "downloads": { "binary": "snake" },
+ "downloads": { "binary": "bin/snake" },
  "tags": ["reversing", "ROP", "format string", "binary"],
  "name": "Snake Game"
 }
@@ -132,7 +133,7 @@ Important to know here is:
 
 * The file **snake** which is our binary in the directory **snake/content** will be offered as download.
 
-* The **desc** field will be formatted, replacing {DL_binary}, {HOST} and {PORT_6666} with the download link, the host address and the generated random port number that forwards to the service's port 6666.
+* The **desc** field will be formatted, replacing {DL_binary}, {HOST} and {PORT_6666} with the download link for the binary, the host address and the generated random port number that forwards to the service's port 6666.
 
 Our problems folder structure, now looks like this:
 
