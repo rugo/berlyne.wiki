@@ -32,9 +32,9 @@ These are the supported configuration parameters:
 * **downloads[Object]** - These are key value pairs that represent the name (key) and relative path (value) in the extracted **task.zip** problem folder.
 * **name[String]** - Name of the problem, this is shown in the UI
 * **desc[String]** - Description of the task, placeholders and HTML can be used here (see [placeholders](#placeholders))
-* **flag[String]** - The flag that needs to get captured to receive points. This parameter should **only** be used in case the problem's service can't read the flag from _/opt/flag.txt_ (see [[example problem|Example Problem]]).
+* **flag[String]** - The flag that needs to get captured to receive points. This parameter should **only** be used in case the problem's service can't read the flag from _/opt/flag.txt_ (see [[example problem|Example Web Problem]]).
 
-For a full example, see [[example problem|Example Problem]].
+For a full example, see [[example problem|Example Web Problem]].
 
 During installation these values are used to initialize database objects and the problem instance, the **config.json** file itself will never be modified by berlyne.
 
@@ -62,7 +62,7 @@ The currently available placeholders are:
 * **HOST** -  this will be replaced by the hostname/ip address of the guest system.
 * **DL_[NAME]** - this will be replaced by the download URL for a file specified in the downloads object of the config.json.
 
-For a example usage, see [[example problem|Example Problem]].
+For a example usage, see [[example problem|Example Web Problem]].
 
 ### Points
 The points assigned to a problem are a suggestion to the teacher, they will be taken as the default value, but can be overwritten in a course.
@@ -94,7 +94,7 @@ This is a **bash** script that runs **as root** on the first startup of the gues
 
 This script should set up users, install programs, set permissions and install/start the vulnerable service.
 
-For a setup example, see [[example problem|Example Problem]].
+For a setup example, see [[example problem|Example Web Problem]].
 
 ## task.zip
 This zip file contains all files needed for the guest system and the files that should be served as download.
