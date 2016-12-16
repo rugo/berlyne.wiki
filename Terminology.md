@@ -8,6 +8,8 @@ A problem is a vulnerable piece of software running in a virtual machine. A prob
 
 A problem is assigned to a [course](#course) or multiple [course](#course)s. By exploiting the vulnerable service, a [flag](#flag) is retrieved. By submitting a flag in the [course](#course), the problem is marked as solved and the [participant](#participant) gets the amount of points assigned to the problem.
 
+A problem should always use the flag stored in the file **/opt/flag.txt**.
+
 ## Course
 A course has a [teacher](#teacher), [participant](#participant)s and [problem](#problem)s assigned to it. It has a start time ([problem](#problem)s get visible) and a deadline (no [submission](#submission) possible, [problem](#problem)s are still visible).
 
