@@ -8,7 +8,8 @@ other Linux distributions should work as well but are not tested. **Windows is n
 This tutorial shows how to install a local version of Berlyne on a Debian based system.
 
 Please note, that this will only be a local version for experimenting, developing and creating problems.
-Do not use the method here for deploying Berlyne on production systems.
+
+Do not use the method here for deploying Berlyne on production systems. Also see the [[Security Considerations|Security Considerations]] page.
 
 # Prerequisites
 
@@ -19,12 +20,14 @@ Berlyne, by default, supports three providers:
 * DigitalOcean
 
 so depending on which providers you want to use, you have to install the software.
-Please search the internet for a guide on how to install Docker or VirtualBox on your platform.
+Please search the internet for a guide on how to install Docker or VirtualBox on your platform. 
+
+Make sure that the user running Berlyne is allowed to create and manage containers in Docker, see [docker documentation](https://docs.docker.com/engine/installation/linux/debian/#giving-non-root-access).
 
 For using DigitalOcean as provider, just do the following **after** installing Vagrant (see next section).
 
 ```bash
-vagrant plugin install vagrant-digitalocean
+$vagrant plugin install vagrant-digitalocean
 ```
 
 # Installing Berlyne
