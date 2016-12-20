@@ -85,3 +85,11 @@ $./manage.py runserver
 **Thats it!** 
 
 You can now access the WebUI via http://localhost:8000
+
+The example superuser has the credentials:
+
+* admin:NoGood123
+
+The example participant:
+
+* participant:NoGood123 
