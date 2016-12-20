@@ -30,6 +30,8 @@ For using DigitalOcean as provider, just do the following **after** installing V
 $vagrant plugin install vagrant-digitalocean
 ```
 
+and add your DigitalOcean API key to the file ```vagrantfiles/ubuntu_digital_ocean```.
+
 # Installing Berlyne
 
 To install Berlyne, first install a couple of packages:
