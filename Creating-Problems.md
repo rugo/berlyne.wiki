@@ -4,6 +4,10 @@ If you don't know what a Berlyne problem is, check out the [[terminology|Termino
 
 Problems are installed via packages.
 
+A problem is a service that has a security vulnerability and somehow reads the flag from **/opt/flag.txt**.
+
+Problems should be written to run on Ubuntu > 14.04.
+
 ## Package content
 
 A package consists of these three files:
