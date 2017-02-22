@@ -2,6 +2,8 @@ In this tutorial, a Berlyne problem will be created.
 
 If you don't know what a Berlyne problem is, please refer to the [[Creating problems|Creating Problems]] page.
 
+Our problem will be a simple message archive web service written in PHP.
+
 The full example problem can be found [here](https://github.com/rugo/tuttask).
 
 # The service
@@ -26,21 +28,34 @@ The content folder will contain everything the problem needs to run in a virtual
 $mkdir content
 ```
 
-Every problem needs either a folder called **content** or a zip file called **task.zip**.
-In both cases, a subfolder called **dl_only** can be created. That **dl_only** folder won't be synced to the virtual machine, but is accessible for downloads (see [config.json](#configjson)).
-
-In our case we create the vulnerable web service in the **content** directory.
+Every problem needs a folder called **content**.
+A subfolder called **dl_only** can be created. That **dl_only** folder won't be synced to the virtual machine, but is accessible for downloads (see [config.json](#configjson)).
 
 The file **tuttask/content/index.php** looks like this:
 
 ```PHP
+<html><head><title>Mailbox</title></head><body>
 <?php
 $fn = "welcome";
+$path = "letters";
 if ($_GET) {
     $fn = $_GET['fn']; 
 }
-echo file_get_contents("letters/${fn}.txt");
+// Scan for letters
+$files = scandir($path);
+// Remove . and ..
+$files = array_diff(scandir($path), array('.', '..'));
+
+// List letters
+foreach ($files as $letter) {
+	// Without extension
+	$letter = basename($letter, "txt");
+	echo "<a href='?fn=${letter}'>${letter}</a><br/>";
+}
+echo "Here is your message:<br/>";
+echo file_get_contents("${path}/${fn}.txt");
 ?>
+</body></html>
 ```
 
 As you can see, the above script delivers content of txt files from the system.
@@ -53,18 +68,18 @@ To make the script work, we also add the file **tuttask/content/letters/welcome.
 with the content:
 
 ```
-This script gives you archived letters, just change the "fn" parameter to the letter you which to read.
+This script gives you archived letters! Unicorns!
 ```
 
-Not a very convenient service, I admit. But good enough for this demonstration.
+Admittedly, not a very convenient service. But good enough for this demonstration.
 
 The **tuttask** directory now looks like this:
 
 ```
-tuttask
-└── content
+tuttask/
+└── content/
     └── index.php
-    └── letters
+    └── letters/
         └── welcome.txt
 ```
 
@@ -107,7 +122,7 @@ The **flag** field is **not** used, which means that Berlyne will automatically 
 
 The last file needed for our problem, is the setup or "**provisioning**" file.
 
-It will run as **root** at **first start** and **rebuild** of our problem.
+It will run as **root** on **first start** and **rebuild** of our problem.
 
 Keep in mind, that the virtual machine runs Ubuntu. 
 
@@ -117,7 +132,6 @@ Our setup script is the file **tuttask/setup** and looks like this:
 #!/bin/bash
 # Make noninteractive
 export DEBIAN_FRONTEND=noninteractive
-CONTENT_DIR=/opt
 
 # install apache webserver and PHP
 apt-get install -y libapache2-mod-php5 apache2
@@ -129,6 +143,7 @@ rm -r /var/www/html/*
 mv $CONTENT_DIR/*.php /var/www/html
 mv $CONTENT_DIR/letters /var/www/html
 ```
+_Note: The variable CONTENT_DIR is provided by Berlyne and usually contains "/opt/problem"_.
 
 And that's it!
 
