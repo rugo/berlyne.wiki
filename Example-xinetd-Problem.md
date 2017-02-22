@@ -6,7 +6,7 @@ In this tutorial we will create a Berlyne problem that gets delivered via the in
 
 A Berlyne problem consists of three files, see [creating problems](creating-problems#package-content) page for details.
 
-The full problem can be downloaded [here](https://github.com/rugo/snake)
+The full problem can be downloaded [here](https://github.com/rugo/berlyne-example-problems/tree/master/snake)
 
 ## The service
 The service of our problem will be a nice little snake game, written by [KoWu](https://github.com/kowu) for a CTF.
