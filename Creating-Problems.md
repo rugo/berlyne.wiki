@@ -10,43 +10,43 @@ Problems should be written to run on Ubuntu > 14.04.
 
 ## Package content
 
-A package consists of these three files:
+A package consists of these three elemetns:
 
 
 * **config.json** - the configuration parameters
 * **setup** - the provisioning script
-* **task.zip** or **content** directory - the problem's content
+* **content** directory - the problem's actual content
 
 
 in a folder. The folder's name is the **problem's unique slug**.
 
 ## config.json
-The config.json file contains, as the name implies, the information that is needed
+The config.json file contains, as the name implies, the meta data that is needed
 during the installation process of the problem.
 
 These are the supported configuration parameters:
 
 * **points[Integer]** - The default points of the task, should be >= 1 and <=500, see [points](#points)
-* **ports[Array]** - Contains port Objects with the keys: 
+* **ports[Array]** - If this is empty, no VM will be created. Contains port Objects with the keys: 
     * **host[Integer]**, the tcp port used on the host system. If 0, a unused port will be used. **This should always be 0**
     * **guest[Integer]**, the tcp port used in the guest OS
     * **desc[String]**, a short description of the function the port fullfills
 * **category[String]** - A category name, multiple categories should be separated via slash
 * **tags[Array]** - Contains Strings that are used as tags (e.g. reversing, web, or SQLi), these are used for finding tasks
-* **downloads[Object]** - These are key value pairs that represent the name (key) and relative path (value) in the extracted **task.zip** problem folder.
-* **name[String]** - Name of the problem, this is shown in the UI
-* **desc[String]** - Description of the task, placeholders and HTML can be used here (see [placeholders](#placeholders))
-* **flag[String]** - The flag that needs to get captured to receive points. This parameter should **only** be used in case the problem's service can't read the flag from _/opt/flag.txt_ (see [[example problem|Example Web Problem]]).
+* **downloads[Object]** - These are key value pairs that represent the name (key) and relative path (value) in the problem's **content** folder.
+* **name[String]** - Name of the problem. This is shown in the UI
+* **desc[String]** - Description of the task. Placeholders and HTML can be used here (see [placeholders](#placeholders))
+* **flag[String]** - The flag that needs to get captured to receive points. This parameter should **only** be used in case the problem's service can't read the flag from _/opt/flag.txt_ (see [[example problem|Example Web Problem]]). This has to be set in case a problem does not define ports and therefore has no VM.
 
 For a full example, see [[example problem|Example Web Problem]].
 
-During installation these values are used to initialize database objects and the problem instance, the **config.json** file itself will never be modified by berlyne.
+During installation these values are used to initialize database objects and the problem instance, the **config.json** file itself will never be modified by Berlyne.
 
 ### Placeholders
 The description (see [config.json](#configjson), desc) can and should use placeholders.
 
 Placeholders are variables that are replaced by the system when a task description is viewed in a [[course|Courses]].
-Placeholders are written in braces, a example usage could look like this:
+Placeholders are written in braces, an example usage could look like this:
 
 ```json
 "desc": "Access this cool service <a href='http://{HOST}:{PORT_80}'>here</a>"
@@ -66,7 +66,7 @@ The currently available placeholders are:
 * **HOST** -  this will be replaced by the hostname/ip address of the guest system.
 * **DL_[NAME]** - this will be replaced by the download URL for a file specified in the downloads object of the config.json.
 
-For a example usage, see [[example problem|Example Web Problem]].
+For an example usage, see [[example problem|Example Web Problem]].
 
 ### Points
 The points assigned to a problem are a suggestion to the teacher, they will be taken as the default value, but can be overwritten in a course.
@@ -100,18 +100,14 @@ This script should set up users, install programs, set permissions and install/s
 
 For a setup example, see [[example problem|Example Web Problem]].
 
-## task.zip / content directory
-This zip file contains all files needed for the guest system and the files that should be served as download.
+##  content directory
+This content directory contains all files needed for the guest system and the files that should be served as download.
 
-The values of the **downloads** parameter in the [config.json](#configjson) file are relative paths inside the **task.zip** file.
+The values of the **downloads** parameter in the [config.json](#configjson) file are relative paths inside the **content** folder.
 
-The **task.zip** file can contain a folder named **dl_only** which will **not** be synced to the guest system, all remaining files will be available in the guest system under the path **/opt** with [permissions](http://www.grymoire.com/Unix/Permissions.html#toc-uh-2) 775 for directories and 664 for files.
+The **content** folder can contain a folder named **dl_only** which will **not** be synced to the guest system. All remaining files will be available in the guest system under the path **/opt/problem** with [permissions](http://www.grymoire.com/Unix/Permissions.html#toc-uh-2) 0775 for directories and 0664 for files.
 
-**task.zip should not contain a file flag.txt in its root! This file will be overwritten!**
-
-The contents of task.zip are extracted to a directory called **content** in the problems **instance** folder.
-
-A **task.zip** file with the structure:
+A **content** directory with the structure:
 
 ```
 ├── dl_only
@@ -124,17 +120,18 @@ A **task.zip** file with the structure:
 Would cause the guest system to have the files:
 
 ```
-├── my_vuln_webpage.php
 ├── flag.txt
-└── template
-    └── awes00me_page.html
+├── problem/
+    └── my_vuln_webpage.php
+    └── template/
+        └── awes00me_page.html
 ```
 
 synced to the folder **/opt**.
 
 The synchronization is always one way (to the guest system) and only happens when the instance is created (during first start or rebuild).
 
-The file **some_wierd_dump.pcap** would not be synced to the guest system, but would still be available for download:
+The file **some_wierd_dump.pcap** would not be synced to the guest system, but would still be available as a download (see [config.json](#configjson)):
 
 ```json
 "downloads": {"dump" : "dl_only/some_wierd_dump.pcap"},
