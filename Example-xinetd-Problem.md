@@ -19,7 +19,7 @@ It just consists of the binary file **snake**.
 Since **snake** is just a single player game that has to be played locally, we will use the super server **xinetd** to deliver input/output over a TCP socket.
 
 ## Content
-As mentioned in the [creating problems](creating-problems#package-content) page, we can deliver the content of the problem either in a zip file, or a directory. For easier exchange of the task via repositories, we will use the directory approach here.
+As mentioned in the [creating problems](creating-problems#package-content) page, we can deploy the content of the problem either in a directory called **content**.
 
 After creating the problem's directory in the problem's path of Berlyne (VAGR_DEPLOYMENT_PATH in settings.py) we can copy the binary in a folder called "content" within this directory:
 
@@ -33,10 +33,10 @@ cp ~/snake snake/content/bin
 which gives us a directory structure like this:
 
 ```
-problems
-└── snake
-    └── content
-        └── bin
+problems/
+└── snake/
+    └── content/
+        └── bin/
             └── snake
 ```
 
@@ -49,7 +49,7 @@ service snake
     protocol     = tcp
     socket_type  = stream
     port         = 6666
-    server       = /opt/bin/snake
+    server       = /opt/problem/bin/snake
     user         = snake
     wait         = no
 }
@@ -60,7 +60,7 @@ This is a generic config file, that defines a service for xinetd.
 Important to know here is:
 
 * The TCP port used is 6666
-* The binary executed by xinetd is stored as **/opt/bin/snake**
+* The binary executed by xinetd is stored as **/opt/problem/bin/snake**
 * The user that executes the binary is called **snake**
 
 So, with e.g. [netcat](https://en.wikipedia.org/wiki/Netcat) installed, one could connect to the service with the command:
@@ -82,7 +82,7 @@ echo "service snake
     protocol     = tcp
     socket_type  = stream
     port         = 6666
-    server       = /opt/bin/snake
+    server       = /opt/problem/bin/snake
     user         = snake
     wait         = no
 }" > snake_service_config
@@ -91,12 +91,12 @@ echo "service snake
 Which gives us a directory structure that looks like this:
 
 ```
-problems
-└── snake
-    └── content
+problems/
+└── snake/
+    └── content/
         └── bin
             └── snake
-        └── xinetd
+        └── xinetd/
             └── snake_service_config
 ```
 
@@ -109,7 +109,7 @@ Except for the **dl_only** directory, which (if exists) is not synced to the VM,
 The main Berlyne configuration file is called config.json and also lies in the snake directory.
 
 For the full functionality see the documentation in [[Creating problems|Creating Problems]].
-The configuration for our task is stored as snake/config.json, is written in JSON format and looks like this:
+The configuration for our task is stored as **config.json** file, is written in JSON format and looks like this:
 
 ```json
 {
@@ -138,20 +138,20 @@ Important to know here is:
 Our problems folder structure, now looks like this:
 
 ```
-problems
-└── snake
+problems/
+└── snake/
     └── config.json
-    └── content
-        └── bin
+    └── content/
+        └── bin/
             └── snake
-        └── xinetd
+        └── xinetd/
             └── snake_service_config
 ```
 
 ## Setup
 The setup file is the so called [provisioning](https://www.vagrantup.com/docs/getting-started/provisioning.html) file.
 
-That means it only runs **once** when the problem is started for the first time or rebuild.
+That means it only runs **once** when the problem is started for the first time or when it is rebuild.
 
 The Setup file is a shell script that runs **with root privileges**.
 
@@ -163,13 +163,12 @@ In our case it will do the following:
 * Move the xinetd service config to the appropriate place
 * Restart xinetd
 
-That is done with the following script, which will be stored as **setup** in the problems directory:
+That is done with the following script, which will be stored as **setup** file in the problems directory:
 
 ```bash
 #!/bin/bash
 # Make apt non interactive
 export DEBIAN_FRONTEND=noninteractive
-CONTENT_DIR=/opt
 
 # Add user
 useradd snake -s /bin/false
@@ -187,20 +186,21 @@ mv $CONTENT_DIR/xinetd/snake_service_config /etc/xinetd.d/
 # Restart xinetd with new service
 service xinetd restart
 ```
+The used environment variable $CONTENT_DIR is set by Berlyne and contains the path to the synced files (usually /opt/problem).
 
-And thats basically it.
+That's it!
 
 Our folder structure now looks like this:
 
 ```
-problems
-└── snake
+problems/
+└── snake/
     └── setup
     └── config.json
-    └── content
-        └── bin
+    └── content/
+        └── bin/
             └── snake
-        └── xinetd
+        └── xinetd/
             └── snake_service_config
 ```
 
