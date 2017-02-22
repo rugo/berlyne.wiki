@@ -100,7 +100,7 @@ This script should set up users, install programs, set permissions and install/s
 
 For a setup example, see [[example problem|Example Web Problem]].
 
-**This script should use the $CONTENT_DIR environment variable and not the fixed path /opt/problem!**
+This script should use the $CONTENT_DIR environment variable and not the fixed path /opt/problem!
 
 ##  content directory
 This content directory contains all files needed for the guest system and the files that should be served as download.
