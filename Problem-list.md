@@ -12,6 +12,8 @@ Forensics
 -----
 Belieber: https://github.com/rugo/berlyne-example-problems/tree/master/belieber
 
+First Word Problems: https://github.com/rugo/berlyne-example-problems/tree/master/FirstWordProblems
+
 
 Format String/ROP
 -----
