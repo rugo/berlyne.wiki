@@ -21,6 +21,10 @@ Hash Collision
 -----
 Zip: https://github.com/rugo/berlyne-example-problems/tree/master/zip
 
+Network Traffic/Encoding
+-----
+Screensh00ter/Shoot Me: https://github.com/rugo/berlyne-example-problems/tree/master/screenshooter
+
 
 PHP
 -----
